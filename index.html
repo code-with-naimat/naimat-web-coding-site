@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naimat Web Coding — Developer Portfolio</title>
+
+<!--
+  ============================================================
+  "BLUEPRINT" PREMIUM DEVELOPER PORTFOLIO TEMPLATE
+  Original design — Naimat Web Coding
+  ============================================================
+  100% original layout, palette, and code — built from scratch,
+  not copied or adapted from any existing site or template.
+
+  HOW TO CUSTOMIZE:
+  1. Search "EDIT:" comments — every one marks text, links, or
+     images meant to be replaced by the buyer.
+  2. Colors live in the :root block below.
+  3. Project entries are in #work — duplicate a .spec-card block
+     to add more.
+  4. Timeline steps are in #process — duplicate a .step block.
+  5. Contact form action is a placeholder — point it at Formspree,
+     Getform, or a mailto: link.
+  Zero build tools required — open directly in a browser or
+  upload as-is to any static host.
+  ============================================================
+-->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --paper: #f4f1e9;
+    --paper-line: #d9d2bd;
+    --ink: #1e2430;
+    --ink-soft: #4a5262;
+    --blue: #2f5d8a;
+    --blue-deep: #1e3f5f;
+    --copper: #b5622b;
+    --copper-bright: #d98847;
+    --radius: 2px;
+    --max: 1100px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.65;
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    background-position: -1px -1px;
+  }
+
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; position: relative; }
+
+  h1, h2, h3 { font-family: 'Newsreader', serif; font-weight: 500; letter-spacing: -0.01em; }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+
+  ::selection { background: var(--copper); color: var(--paper); }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--copper); outline-offset: 3px;
+  }
+
+  /* ---------- Corner marks (functional nav, spec-sheet motif) ---------- */
+  header.topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(244,241,233,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .topbar-inner {
+    max-width: var(--max); margin: 0 auto; padding: 18px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand .crosshair {
+    width: 14px; height: 14px; position: relative;
+  }
+  .brand .crosshair::before, .brand .crosshair::after {
+    content: ''; position: absolute; background: var(--copper);
+  }
+  .brand .crosshair::before { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+  .brand .crosshair::after { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+  nav.spec-nav { display: flex; gap: 28px; }
+  nav.spec-nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    text-decoration: none;
+    color: var(--ink-soft);
+    position: relative;
+    padding-bottom: 3px;
+  }
+  nav.spec-nav a::after {
+    content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 0;
+    background: var(--copper); transition: width 0.25s ease;
+  }
+  nav.spec-nav a:hover::after, nav.spec-nav a.active::after { width: 100%; }
+  nav.spec-nav a.active { color: var(--ink); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 96px 0 60px; position: relative; }
+  .sheet-frame {
+    border: 1px solid var(--paper-line);
+    padding: 40px 36px 56px;
+    position: relative;
+  }
+  .sheet-frame::before, .sheet-frame::after,
+  .frame-corner-tl, .frame-corner-br { display: none; }
+  .corner-marks span {
+    position: absolute; width: 14px; height: 14px; border: 1px solid var(--copper);
+  }
+  .corner-marks .tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .corner-marks .tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+  .corner-marks .bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+  .corner-marks .br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+  .hero-meta {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--ink-soft);
+    margin-bottom: 34px; flex-wrap: wrap; gap: 8px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+    line-height: 1.06;
+    max-width: 780px;
+    opacity: 0; transform: translateY(14px);
+    animation: rise 0.7s ease forwards 0.15s;
+  }
+  .hero h1 em { color: var(--copper); font-style: italic; }
+  .hero p.lede {
+    margin-top: 22px; max-width: 540px; color: var(--ink-soft); font-size: 1.05rem;
+    opacity: 0; transform: translateY(14px);
+    animation: rise 0.7s ease forwards 0.32s;
+  }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  /* dimension line — signature element carrying a real stat */
+  .dimension {
+    margin-top: 48px;
+    display: flex; align-items: center; gap: 14px;
+    max-width: 620px;
+    opacity: 0; animation: rise 0.7s ease forwards 0.5s;
+  }
+  .dimension .cap { width: 1px; height: 14px; background: var(--blue); }
+  .dimension .line {
+    flex: 1; height: 1px; background: var(--blue);
+    position: relative;
+  }
+  .dimension .line::before, .dimension .line::after {
+    content: ''; position: absolute; top: -3px; width: 6px; height: 7px;
+    border-top: 1px solid var(--blue); border-bottom: none;
+  }
+  .dimension .stat {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--blue-deep);
+    white-space: nowrap;
+  }
+  .dimension .stat strong { color: var(--copper); font-size: 0.95rem; }
+
+  .hero-actions { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap;
+    opacity: 0; animation: rise 0.7s ease forwards 0.62s; }
+  .btn {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem;
+    padding: 13px 24px; border-radius: var(--radius); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    border: 1px solid var(--ink);
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--copper); border-color: var(--copper); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--copper); color: var(--copper); }
+
+  /* ---------- Section shell ---------- */
+  section { padding: 70px 0; }
+  .section-index {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 40px;
+  }
+  .section-index .num {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--copper);
+    border: 1px solid var(--copper); padding: 3px 8px; border-radius: var(--radius);
+  }
+  .section-index .rule { flex: 1; height: 1px; background: var(--paper-line); }
+  .section-title { max-width: 640px; margin-bottom: 44px; }
+  .section-title h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  .section-title p { color: var(--ink-soft); margin-top: 12px; }
+
+  /* ---------- Capabilities index (table-of-contents style) ---------- */
+  .capabilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--paper-line); border: 1px solid var(--paper-line); }
+  .cap-item { background: var(--paper); padding: 28px 26px; }
+  .cap-item .idx { font-family: 'IBM Plex Mono', monospace; color: var(--blue); font-size: 0.75rem; }
+  .cap-item h3 { font-size: 1.15rem; margin-top: 10px; }
+  .cap-item p { color: var(--ink-soft); font-size: 0.92rem; margin-top: 8px; }
+
+  /* ---------- Work / spec cards ---------- */
+  .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  .spec-card {
+    border: 1px solid var(--paper-line); background: #fbfaf5;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    position: relative;
+  }
+  .spec-card:hover { border-color: var(--copper); transform: translateY(-3px); }
+  .spec-thumb {
+    height: 180px;
+    background:
+      repeating-linear-gradient(45deg, var(--blue-deep), var(--blue-deep) 2px, var(--blue) 2px, var(--blue) 3px, transparent 3px, transparent 14px);
+    background-color: var(--blue-deep);
+    display: flex; align-items: flex-end; padding: 12px 16px;
+  }
+  .spec-thumb span {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--paper);
+    background: rgba(30,36,48,0.55); padding: 3px 8px; border-radius: var(--radius);
+  }
+  .spec-body { padding: 22px 24px 24px; }
+  .spec-row {
+    display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; color: var(--ink-soft); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .spec-body h3 { font-size: 1.2rem; }
+  .spec-body p { color: var(--ink-soft); font-size: 0.92rem; margin-top: 8px; }
+  .spec-link { display: inline-block; margin-top: 16px; font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--copper); }
+
+  /* ---------- Process timeline ---------- */
+  #process { background: #efe9d8; }
+  .timeline { position: relative; padding-top: 10px; }
+  .timeline .rail {
+    position: absolute; top: 22px; left: 0; right: 0; height: 1px; background: var(--paper-line);
+    display: none;
+  }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .step { position: relative; padding-top: 26px; }
+  .step::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 9px; height: 9px;
+    border-radius: 50%; background: var(--copper);
+  }
+  .step::after {
+    content: ''; position: absolute; top: 4px; left: 9px; right: -24px; height: 1px; background: var(--paper-line);
+  }
+  .step:last-child::after { display: none; }
+  .step .tag { display: block; margin-bottom: 8px; }
+  .step h3 { font-size: 1.05rem; }
+  .step p { color: var(--ink-soft); font-size: 0.88rem; margin-top: 8px; }
+
+  /* ---------- Contact / brief form ---------- */
+  #contact { background: var(--paper); }
+  .brief {
+    border: 1px solid var(--paper-line); background: #fbfaf5;
+    display: grid; grid-template-columns: 1fr 1.1fr;
+  }
+  .brief-intro { padding: 40px 36px; border-right: 1px solid var(--paper-line); }
+  .brief-intro h2 { font-size: 1.7rem; }
+  .brief-intro p { color: var(--ink-soft); margin-top: 14px; }
+  .brief-intro .contact-line { margin-top: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; }
+  .brief-intro .contact-line a { color: var(--blue-deep); text-decoration: none; border-bottom: 1px solid var(--blue); }
+  .brief-form { padding: 40px 36px; }
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue-deep); margin-bottom: 7px;
+  }
+  .field input, .field textarea {
+    width: 100%; background: var(--paper); border: 1px solid var(--paper-line);
+    border-radius: var(--radius); padding: 12px 14px; color: var(--ink);
+    font-family: 'Inter', sans-serif; font-size: 0.95rem;
+  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--copper); }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .brief-form .btn-primary { border: 1px solid var(--ink); cursor: pointer; margin-top: 4px; }
+
+  footer {
+    padding: 30px 0; border-top: 1px solid var(--paper-line);
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--ink-soft);
+  }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  footer a { text-decoration: none; color: var(--ink-soft); }
+  footer a:hover { color: var(--copper); }
+  .foot-links { display: flex; gap: 20px; }
+
+  /* reveal-on-scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 860px) {
+    .capabilities { grid-template-columns: 1fr; }
+    .spec-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
+    .step::after { display: none; }
+    .brief { grid-template-columns: 1fr; }
+    .brief-intro { border-right: none; border-bottom: 1px solid var(--paper-line); }
+    nav.spec-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="crosshair"></span>NAIMAT WEB CODING</div> <!-- EDIT: brand name -->
+    <nav class="spec-nav">
+      <a href="#home" class="active">Home</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="sheet-frame">
+      <div class="corner-marks"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+      <div class="hero-meta">
+        <span>Naimat Web Coding — Portfolio Spec</span>
+        <span>Rev. 01 · 2026</span>
+      </div>
+      <h1>Building <em>precise</em>, production-ready web products.</h1> <!-- EDIT: headline -->
+      <p class="lede">
+        Naimat Web Coding designs and develops full-stack web applications and
+        WordPress platforms — planned with the same care as a technical drawing,
+        shipped with the polish clients notice.
+      </p> <!-- EDIT: intro paragraph -->
+      <div class="dimension">
+        <span class="cap"></span>
+        <span class="line"></span>
+        <span class="stat"><strong>50+</strong> projects delivered since 2021</span> <!-- EDIT: your stat -->
+        <span class="line"></span>
+        <span class="cap"></span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">View the work →</a>
+        <a class="btn btn-ghost" href="#contact">Start a project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPABILITIES ============ -->
+<section id="capabilities">
+  <div class="wrap">
+    <div class="section-index"><span class="num">01</span><span class="rule"></span></div>
+    <div class="section-title">
+      <h2>What Naimat Web Coding builds</h2>
+      <p>Three areas of focus, each handled end to end — from planning to launch.</p>
+    </div>
+    <div class="capabilities reveal">
+      <div class="cap-item">
+        <div class="idx">A</div>
+        <h3>Full-Stack Apps</h3>
+        <p>React and Node applications with clean APIs and maintainable architecture.</p>
+      </div>
+      <div class="cap-item">
+        <div class="idx">B</div>
+        <h3>WordPress Platforms</h3>
+        <p>Custom themes, WooCommerce stores, and performance-tuned builds.</p>
+      </div>
+      <div class="cap-item">
+        <div class="idx">C</div>
+        <h3>Digital Products</h3>
+        <p>Templates and tools designed for resale — polished enough to sell themselves.</p>
+      </div> <!-- EDIT: your own three focus areas -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-index"><span class="num">02</span><span class="rule"></span></div>
+    <div class="section-title">
+      <h2>Selected work</h2>
+      <p>A sample of recent builds — full case studies available on request.</p>
+    </div>
+    <div class="spec-grid reveal">
+
+      <div class="spec-card"> <!-- EDIT: duplicate per project -->
+        <div class="spec-thumb"><span>FIG. 01</span></div>
+        <div class="spec-body">
+          <div class="spec-row"><span>Stack: React / Node / Stripe</span><span>2025</span></div>
+          <h3>Invoice Generator SaaS</h3>
+          <p>A full-stack billing tool for freelancers with PDF export and recurring invoices.</p>
+          <a class="spec-link" href="#">View case study →</a>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-thumb"><span>FIG. 02</span></div>
+        <div class="spec-body">
+          <div class="spec-row"><span>Stack: WordPress / WooCommerce</span><span>2025</span></div>
+          <h3>Boutique Storefront Rebuild</h3>
+          <p>Rebuilt a legacy site into a fast, mobile-first WooCommerce store.</p>
+          <a class="spec-link" href="#">View case study →</a>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-thumb"><span>FIG. 03</span></div>
+        <div class="spec-body">
+          <div class="spec-row"><span>Stack: Next.js / Postgres</span><span>2024</span></div>
+          <h3>Client Dashboard</h3>
+          <p>Real-time analytics dashboard with role-based access for agency clients.</p>
+          <a class="spec-link" href="#">View case study →</a>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <div class="spec-thumb"><span>FIG. 04</span></div>
+        <div class="spec-body">
+          <div class="spec-row"><span>Stack: HTML / CSS / JS</span><span>2024</span></div>
+          <h3>Developer Tools Bundle</h3>
+          <p>A suite of single-file utilities — QR codes, password gen, color palettes.</p>
+          <a class="spec-link" href="#">View case study →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-index"><span class="num">03</span><span class="rule"></span></div>
+    <div class="section-title">
+      <h2>How a project runs</h2>
+      <p>Four stages, always in this order — no surprises along the way.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="steps">
+        <div class="step"><span class="tag">Stage 01</span><h3>Discovery</h3><p>Scope, goals, and constraints get mapped before any code is written.</p></div>
+        <div class="step"><span class="tag">Stage 02</span><h3>Design</h3><p>Wireframes and visual direction, reviewed with you before build starts.</p></div>
+        <div class="step"><span class="tag">Stage 03</span><h3>Build</h3><p>Development in short cycles, with progress visible throughout.</p></div>
+        <div class="step"><span class="tag">Stage 04</span><h3>Launch</h3><p>Testing, handover, and support after the project goes live.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-index"><span class="num">04</span><span class="rule"></span></div>
+    <div class="brief reveal">
+      <div class="brief-intro">
+        <h2>Start a project</h2>
+        <p>Send a short brief and Naimat Web Coding will reply within a day with next steps.</p>
+        <div class="contact-line">
+          <a href="mailto:hello@naimatwebcoding.com">hello@naimatwebcoding.com</a> <!-- EDIT: your email -->
+        </div>
+      </div>
+      <div class="brief-form">
+        <!-- EDIT: point this at Formspree/Getform, or remove and keep the mailto link above -->
+        <form action="#" method="POST">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="brief">Project brief</label>
+            <textarea id="brief" name="brief" placeholder="What are you building?" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send brief →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Naimat Web Coding. All rights reserved.</div> <!-- EDIT: year -->
+    <div class="foot-links">
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Fiverr</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Active nav link on scroll
+  const navLinks = document.querySelectorAll('.spec-nav a');
+  const navMap = { home: 0, work: 1, process: 2, contact: 3 };
+  const navSections = document.querySelectorAll('#home, #work, #process, #contact');
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(l => l.classList.remove('active'));
+        const idx = navMap[id];
+        if (idx !== undefined) navLinks[idx].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  navSections.forEach(s => navObserver.observe(s));
+
+  // Reveal-on-scroll for grouped blocks
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
